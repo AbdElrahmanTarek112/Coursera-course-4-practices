@@ -2,6 +2,7 @@ const taskInput = document.getElementById("taskInput");
 const addTaskBtn = document.getElementById("addTaskBtn");
 const taskList = document.getElementById("taskList");
 const clearCompletedBtn = document.getElementById("clearCompletedBtn");
+const clearAllTask = document.getElementById("clearAllBtn");
 let tasks = [];
 function addTask() {
     const taskText = taskInput.value.trim();
@@ -10,6 +11,10 @@ function addTask() {
         taskInput.value = "";
         displayTasks();
     }
+}
+function clearTasks(){
+    tasks=[];
+    displayTasks();
 }
 function displayTasks() {
     taskList.innerHTML = "";
@@ -31,3 +36,4 @@ function clearCompletedTasks() {
 }
 addTaskBtn.addEventListener("click", addTask);
 clearCompletedBtn.addEventListener("click", clearCompletedTasks);
+clearAllTask.addEventListener("click",clearTasks);
